@@ -21,7 +21,7 @@ const experiences: ExperienceSection[] = [
         description:
             'Embrace the allure of crystal-clear waters and lush landscapes through our private yacht charters, guided rainforest hikes, and bespoke cultural tours. Every adventure is individually tailored to match your personal interests.',
         imageUrl:
-            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000&auto=format&fit=crop&q=80',
         imageAlt: 'Tropical beach and ocean scenery',
     },
     {
@@ -30,7 +30,7 @@ const experiences: ExperienceSection[] = [
         description:
             'Savor world-class culinary creations by our Michelin-starred Executive Chef. Our restaurants offer everything from romantic beachfront dining under the stars to exquisite tasting menus reflecting the essence of local flavors.',
         imageUrl:
-            'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&auto=format&fit=crop&q=80',
         imageAlt: 'Fine dining table setting',
         reverse: true,
     },
@@ -40,7 +40,7 @@ const experiences: ExperienceSection[] = [
         description:
             'Find your center at our transformative spa sanctuary. Rejuvenate with ancient holistic therapies, hot stone massages, and bespoke facials using organic botanicals designed to restore balance to mind, body, and spirit.',
         imageUrl:
-            'https://images.unsplash.com/photo-1544161515-4af6b1d4640b?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1544161515-4af6b1d4640b?w=1000&auto=format&fit=crop&q=80',
         imageAlt: 'Serene spa and wellness setting',
     },
 ];
@@ -48,6 +48,25 @@ const experiences: ExperienceSection[] = [
 // ─── Component ───────────────────────────────────────────────────────────────
 
 const Experiences = () => {
+    const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+        const target = e.target as HTMLImageElement;
+        const fallbacks = [
+            'https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?w=1000&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1000&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=1000&auto=format&fit=crop&q=80'
+        ];
+
+        // Avoid infinite loop if all fallbacks fail
+        const currentSrc = target.src;
+        const currentIndex = fallbacks.indexOf(currentSrc);
+
+        if (currentIndex < fallbacks.length - 1) {
+            target.src = fallbacks[currentIndex + 1];
+        } else if (currentIndex === -1) {
+            target.src = fallbacks[0];
+        }
+    };
+
     return (
         <div className="animate-fade-in-up">
             {/* Hero Banner */}
@@ -57,6 +76,9 @@ const Experiences = () => {
                         src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&auto=format&fit=crop&q=80"
                         alt="Luxury resort pool and ocean view"
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1920&auto=format&fit=crop&q=80';
+                        }}
                     />
                     <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
                 </div>
@@ -90,6 +112,7 @@ const Experiences = () => {
                                 alt={imageAlt}
                                 className="w-full h-full object-cover transition-transform duration-[8s] group-hover:scale-110"
                                 loading="lazy"
+                                onError={handleImageError}
                             />
                         </div>
                     </div>
