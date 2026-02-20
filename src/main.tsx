@@ -7,7 +7,7 @@ import './index.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/Azure-Cove-Retreat">
       <ThemeProvider>
         <App />
       </ThemeProvider>
