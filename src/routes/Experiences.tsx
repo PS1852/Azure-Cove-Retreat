@@ -40,7 +40,7 @@ const experiences: ExperienceSection[] = [
         description:
             'Find your center at our transformative spa sanctuary. Rejuvenate with ancient holistic therapies, hot stone massages, and bespoke facials using organic botanicals designed to restore balance to mind, body, and spirit.',
         imageUrl:
-            'https://images.unsplash.com/photo-1510171550359-83f0e37fcbbc?w=800&auto=format&fit=crop&q=80',
+            'https://images.unsplash.com/photo-1544161515-4af6b1d4640b?w=800&auto=format&fit=crop&q=80',
         imageAlt: 'Serene spa and wellness setting',
     },
 ];
